@@ -441,8 +441,6 @@ nav select option{background:#fffdf9;color:#241c17}
 
 /* === Slow-Smartphone Performance Layer === */
 .leaf{
-  -webkit-backface-visibility:hidden;
-  backface-visibility:hidden;
   will-change:transform;
 }
 .face,.pg{
@@ -1236,7 +1234,7 @@ function renderSpread() {
       const show = (i === activeLeaf);
       o.leaf.style.display = show ? 'block' : 'none';
       o.leaf.style.zIndex = show ? 10 : 1;
-      o.leaf.classList.toggle('flipped', show && (cur % 2 === 1));
+      o.leaf.classList.remove('flipped'); /* single-page mode shows one face at a time; 'flipped' would hide the leaf (opacity:0) on odd pages */
       if (show) {
         if (cur % 2 === 1) {
           o.front.style.display = 'none';
